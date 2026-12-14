@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Require black >=26.3.1 on Python 3.10+ (fixes GHSA-3936-cmfr-pm3m); Python 3.9 stays on black 25, whose formatting differs in a few cases
+
 ## [0.5.2] - 2026-08-24
 
 ### Changed
