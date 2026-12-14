@@ -1,19 +1,15 @@
 """Tests for the "lint" subcommand of ni-python-styleguide."""
 
 import itertools
-import textwrap
 
 import pytest
 import toml
 
-
 TOO_LONG_LINE = "a_really_long_order = [" + ", ".join(itertools.repeat('"spam"', 10)) + "]\n"
-NO_DOC_STRING = textwrap.dedent(
-    f"""\
-    def my_method():
-        assert True
-    """
-)
+NO_DOC_STRING = """\
+def my_method():
+    assert True
+"""
 
 
 @pytest.fixture
@@ -92,12 +88,11 @@ def test_lint__ignores_local_flake8_config(styleguide_lint, tmp_path):
     We test this by creating a local config with a smaller (80) max line length than our styleguide
     enforces (100) and asserting the command passes with a line of length between 80 and 100.
     """
-    (tmp_path / ".flake8").write_text(
-        """
+    flake8_config = """
         [flake8]
         max_line_length = 80
         """
-    )
+    (tmp_path / ".flake8").write_text(flake8_config)
     a_bunch_of_spam = ", ".join(itertools.repeat('"spam"', 9))
     written_line = f"a_really_long_order = [{a_bunch_of_spam}]\n"
     (tmp_path / "_spam.py").write_text(written_line)
